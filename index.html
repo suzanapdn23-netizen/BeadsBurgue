@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Beads Burgue – Hamburgeria artesanal premium. Ingredientes selecionados, receitas exclusivas e o verdadeiro sabor artesanal." />
+  <meta name="keywords" content="hamburgueria artesanal, beads burgue, hamburguer premium, burguer artesanal" />
+  <title>Beads Burgue – Hamburgeria Artesanal Premium</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --dark2:   #1a1a1a;
+      --dark3:   #222222;
+      --red:     #c8002a;
+      --red-hot: #e8001f;
+      --red-dim: #8a0018;
+      --white:   #ffffff;
+      --cream:   #f5f0e8;
+      --gray:    #888888;
+      --gray-lt: #cccccc;
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif:   'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 8px 40px rgba(0,0,0,.55);
+      --shadow-red: 0 8px 32px rgba(200,0,42,.35);
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red-dim);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      letter-spacing: .04em;
+      line-height: 1;
+      color: var(--white);
+    }
+    .section-title span { color: var(--red); }
+    .section-sub {
+      color: var(--gray);
+      font-size: .95rem;
+      max-width: 520px;
+      margin-top: 12px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      border-radius: 100px;
+      padding: 13px 28px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,.08);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .btn:hover::after { opacity: 1; }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:hover { background: var(--red-hot); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,0,42,.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.35);
+    }
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+
+    /* ===== IMAGE HOVER EFFECTS ===== */
+    .menu-card:hover .menu-img { transform: scale(1.08); }
+    .gal-item:hover .gal-img   { transform: scale(1.08); }
+    .menu-card-img { background: #111; }
+    .menu-card-img img, .gal-item img { display: block; }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .5;
+    }
+
+    /* ===========================
+       HEADER / NAV
+    =========================== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+    #header.scrolled {
+      background: rgba(10,10,10,.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: .08em;
+      color: var(--white);
+    }
+    .nav-logo .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--red);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-red);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--gray-lt);
+      letter-spacing: .04em;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--red);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: .1em;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--red); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none; border: none;
+      color: var(--white); font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ===========================
+       HERO
+    =========================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 50%, rgba(200,0,42,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 80% 50%, rgba(200,0,42,.08) 0%, transparent 60%),
+        linear-gradient(160deg, #0a0a0a 0%, #140005 50%, #0a0a0a 100%);
+    }
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+    }
+    .hero-content { max-width: 580px; }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 2px;
+      background: var(--red);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: .92;
+      letter-spacing: .02em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-title .stroke {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+    .hero-title .red { color: var(--red); }
+    .hero-sub {
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--red);
+      display: block;
+    }
+    .hero-stat-lbl {
+      font-size: .78rem;
+      color: var(--gray);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-burger-wrap {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+    .hero-burger-glow {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(circle, rgba(200,0,42,.35) 0%, transparent 70%);
+      filter: blur(40px);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: .7; transform: scale(1); }
+      50%       { opacity: 1;  transform: scale(1.08); }
+    }
+    .hero-burger-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(200,0,42,.2);
+      animation: rotateSlow 20s linear infinite;
+    }
+    .hero-burger-ring::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: 50%;
+      transform: translateX(-50%);
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    @keyframes rotateSlow { to { transform: rotate(360deg); } }
+    .hero-burger-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(200,0,42,.25);
+      box-shadow: 0 0 80px rgba(200,0,42,.3), 0 0 0 1px rgba(255,255,255,.04);
+      animation: floatBurger 5s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes floatBurger {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+    /* Placeholder burger SVG */
+    .hero-burger-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #3a1a00, #1a0800 60%, #0a0000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9rem;
+      border: 3px solid rgba(200,0,42,.25);
+      box-shadow: 0 0 80px rgba(200,0,42,.3);
+      animation: floatBurger 5s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 30px;
+      right: -20px;
+      background: rgba(200,0,42,.15);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200,0,42,.3);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      text-align: center;
+      z-index: 3;
+    }
+    .hero-badge-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--red);
+      display: block;
+    }
+    .hero-badge-txt {
+      font-size: .7rem;
+      color: var(--gray-lt);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ===========================
+       SOBRE
+    =========================== */
+    #sobre {
+      padding: 110px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .sobre-bg-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,0,42,.3), transparent);
+    }
+    .sobre-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .sobre-visual { position: relative; }
+    .sobre-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--dark2);
+    }
+    .sobre-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.7) 100%);
+      z-index: 1;
+    }
+    .sobre-placeholder-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      background: linear-gradient(135deg, #1a0800, #2a1200, #1a0400);
+    }
+    .sobre-float-card {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: rgba(200,0,42,.12);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(200,0,42,.25);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      z-index: 2;
+    }
+    .sobre-float-card p { font-family: var(--font-serif); font-style: italic; font-size: .88rem; color: var(--cream); line-height: 1.5; max-width: 200px; }
+    .sobre-float-card span { font-size: .72rem; color: var(--red); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; display: block; margin-top: 8px; }
+    .sobre-content {}
+    .sobre-text { color: var(--gray); font-size: .95rem; line-height: 1.8; margin: 20px 0 32px; }
+    .valores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .valor-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: var(--transition);
+    }
+    .valor-card:hover {
+      border-color: rgba(200,0,42,.3);
+      transform: translateY(-3px);
+    }
+    .valor-icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+    .valor-card h4 { font-size: .88rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .valor-card p  { font-size: .78rem; color: var(--gray); line-height: 1.5; }
+
+    /* ===========================
+       CARDÁPIO
+    =========================== */
+    #cardapio {
+      padding: 110px 0;
+      background: linear-gradient(180deg, var(--black) 0%, var(--dark) 50%, var(--black) 100%);
+    }
+    .cardapio-header { text-align: center; margin-bottom: 48px; }
+    .cardapio-header .section-sub { margin: 12px auto 0; }
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .cat-btn {
+      font-family: var(--font-body);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,.12);
+      background: transparent;
+      color: var(--gray);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      box-shadow: var(--shadow-red);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      border-color: rgba(200,0,42,.2);
+    }
+    .menu-card-img {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--dark3);
+    }
+    .menu-card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #1a0800, #2a1200);
+      transition: transform .5s ease;
+    }
+    .menu-card:hover .menu-card-img-placeholder { transform: scale(1.08); }
+    .menu-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--red);
+      color: var(--white);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .menu-card-body { padding: 20px; }
+    .menu-card-name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .menu-card-desc {
+      font-size: .82rem;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--red);
+    }
+    .menu-price span { font-size: .85rem; font-family: var(--font-body); color: var(--gray); }
+
+    /* ===========================
+       GALERIA
+    =========================== */
+    #galeria {
+      padding: 110px 0;
+      overflow: hidden;
+    }
+    .galeria-header { text-align: center; margin-bottom: 48px; }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+    .gal-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--dark2);
+      cursor: pointer;
+    }
+    .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1; }
+    .gal-item:nth-child(2) { aspect-ratio: 1; }
+    .gal-item:nth-child(3) { aspect-ratio: 1; }
+    .gal-item:nth-child(4) { aspect-ratio: 1; }
+    .gal-item:nth-child(5) { aspect-ratio: 1; }
+    .gal-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #1a0800, #2a1200, #180400);
+      transition: transform .6s ease;
+    }
+    .gal-item:nth-child(1) .gal-placeholder { font-size: 6rem; min-height: 360px; }
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(200,0,42,.0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .gal-overlay svg { opacity: 0; transition: var(--transition); color: #fff; }
+    .gal-item:hover .gal-placeholder { transform: scale(1.08); }
+    .gal-item:hover .gal-overlay { background: rgba(200,0,42,.35); }
+    .gal-item:hover .gal-overlay svg { opacity: 1; transform: scale(1.1); }
+
+    /* ===========================
+       DEPOIMENTOS
+    =========================== */
+    #depoimentos {
+      padding: 110px 0;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--black) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #depoimentos::before {
+      content: '"';
+      position: absolute;
+      top: -40px; left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-serif);
+      font-size: 30rem;
+      color: rgba(200,0,42,.03);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .dep-header { text-align: center; margin-bottom: 48px; }
+    .dep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .dep-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .dep-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(200,0,42,.06), transparent 60%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .dep-card:hover::before { opacity: 1; }
+    .dep-card:hover { border-color: rgba(200,0,42,.18); transform: translateY(-4px); }
+    .dep-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .dep-stars svg { fill: #f59e0b; color: #f59e0b; }
+    .dep-text { font-family: var(--font-serif); font-style: italic; font-size: .95rem; color: var(--gray-lt); line-height: 1.7; margin-bottom: 20px; }
+    .dep-author { display: flex; align-items: center; gap: 12px; }
+    .dep-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .dep-name { font-weight: 600; font-size: .9rem; color: var(--white); }
+    .dep-role { font-size: .76rem; color: var(--gray); }
+
+    /* ===========================
+       DIFERENCIAIS
+    =========================== */
+    #diferenciais {
+      padding: 110px 0;
+      position: relative;
+    }
+    .dif-header { text-align: center; margin-bottom: 60px; }
+    .dif-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .dif-card {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius-lg);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .dif-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .dif-card:hover { border-color: rgba(200,0,42,.2); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .dif-card:hover::before { transform: scaleX(1); }
+    .dif-icon {
+      width: 64px; height: 64px;
+      margin: 0 auto 20px;
+      background: rgba(200,0,42,.1);
+      border: 1px solid rgba(200,0,42,.2);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      transition: var(--transition);
+    }
+    .dif-card:hover .dif-icon { background: var(--red); border-color: var(--red); box-shadow: var(--shadow-red); }
+    .dif-card h3 { font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .dif-card p  { font-size: .8rem; color: var(--gray); line-height: 1.6; }
+
+    /* ===========================
+       CONTATO
+    =========================== */
+    #contato {
+      padding: 110px 0;
+      background: var(--dark);
+    }
+    .contato-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contato-info {}
+    .contato-info .section-sub { margin-bottom: 36px; }
+    .contato-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+    .contato-ico {
+      width: 44px; height: 44px;
+      background: rgba(200,0,42,.1);
+      border: 1px solid rgba(200,0,42,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contato-item-text h4 { font-size: .88rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+    .contato-item-text p  { font-size: .82rem; color: var(--gray); line-height: 1.5; }
+    .mapa-wrap {
+      margin-top: 28px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.06);
+      height: 220px;
+      background: var(--dark3);
+      position: relative;
+    }
+    .mapa-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: .82rem;
+      text-align: center;
+    }
+    .mapa-placeholder span { font-size: 2.5rem; }
+
+    /* Form */
+    .contato-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-label { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gray); }
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,.04);
+      border: 1.5px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: .9rem;
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,.2); }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--red);
+      background: rgba(200,0,42,.04);
+      box-shadow: 0 0 0 3px rgba(200,0,42,.1);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    #footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 64px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .footer-brand {}
+    .footer-brand .nav-logo { margin-bottom: 16px; font-size: 1.6rem; }
+    .footer-brand p { font-size: .85rem; color: var(--gray); line-height: 1.7; max-width: 260px; margin-bottom: 24px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .social-btn:hover { background: var(--red); border-color: var(--red); box-shadow: var(--shadow-red); }
+    .footer-col h4 { font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: .85rem; color: var(--gray); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--red); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: .8rem; color: var(--gray); }
+    .footer-copy span { color: var(--red); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: .8rem; color: var(--gray); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--white); }
+
+    /* ===========================
+       WHATSAPP FLOAT
+    =========================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 998;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .whatsapp-tooltip {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: .82rem;
+      color: var(--white);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; transform: translateX(0); }
+    .whatsapp-btn {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.4);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1.5rem;
+      animation: waBounce 2.5s ease-in-out infinite;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,.55); }
+    @keyframes waBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+
+    /* ===========================
+       TOAST NOTIFICATION
+    =========================== */
+    .toast {
+      position: fixed;
+      bottom: 100px; right: 28px;
+      background: var(--dark2);
+      border: 1px solid rgba(200,0,42,.3);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      font-size: .88rem;
+      color: var(--white);
+      z-index: 1100;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ===========================
+       GLASSMORPHISM SECTION DIVIDER
+    =========================== */
+    .glass-divider {
+      width: 100%;
+      padding: 48px 0;
+      background: linear-gradient(135deg, rgba(200,0,42,.04) 0%, transparent 50%);
+    }
+    .glass-banner {
+      background: rgba(200,0,42,.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(200,0,42,.15);
+      border-radius: var(--radius-lg);
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .glass-banner-text h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: .06em; }
+    .glass-banner-text p  { color: var(--gray); font-size: .9rem; margin-top: 4px; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-outline { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { max-width: 100%; }
+      .hero-sub { margin: 0 auto 36px; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .sobre-inner { grid-template-columns: 1fr; }
+      .sobre-float-card { right: 0; }
+      .contato-inner { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+      .glass-banner { flex-direction: column; text-align: center; padding: 28px; }
+      .dif-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .galeria-grid { grid-template-columns: 1fr; }
+      .gal-item:nth-child(1) { grid-column: span 1; }
+      .dif-grid { grid-template-columns: 1fr; }
+      .dep-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-icon">🍔</div>
+        BEADS BURGUE
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#cardapio" class="btn btn-outline" style="padding:10px 20px;font-size:.82rem;">Ver Cardápio</a>
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary" style="padding:10px 20px;font-size:.82rem;">Peça Agora</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="#hero"        onclick="closeMobileNav()">Início</a>
+  <a href="#sobre"       onclick="closeMobileNav()">Sobre</a>
+  <a href="#cardapio"    onclick="closeMobileNav()">Cardápio</a>
+  <a href="#depoimentos" onclick="closeMobileNav()">Depoimentos</a>
+  <a href="#contato"     onclick="closeMobileNav()">Contato</a>
+  <a href="https://wa.me/5500000000000" class="btn btn-primary" style="margin-top:8px;">Peça Agora 🍔</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content reveal">
+        <div class="hero-eyebrow">Hamburgeria Artesanal Premium</div>
+        <h1 class="hero-title">
+          O VERDADEIRO<br>
+          <span class="red">SABOR</span><br>
+          <span class="stroke">ARTESANAL</span>
+        </h1>
+        <p class="hero-sub">Ingredientes cuidadosamente selecionados, carne moída na hora e receitas exclusivas que transformam cada mordida em uma experiência gastronômica inesquecível.</p>
+        <div class="hero-ctas">
+          <a href="#cardapio" class="btn btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            Ver Cardápio
+          </a>
+          <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-outline">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+            Pedir pelo WhatsApp
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="hero-stat-num">500+</span>
+            <span class="hero-stat-lbl">Clientes felizes</span>
+          </div>
+          <div>
+            <span class="hero-stat-num">20+</span>
+            <span class="hero-stat-lbl">Sabores únicos</span>
+          </div>
+          <div>
+            <span class="hero-stat-num">4.9★</span>
+            <span class="hero-stat-lbl">Avaliação média</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-right">
+        <div class="hero-burger-wrap">
+          <div class="hero-burger-glow"></div>
+          <div class="hero-burger-ring"></div>
+          <img
+            class="hero-burger-img"
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=600&fit=crop&q=85"
+            alt="Hambúrguer artesanal Beads Burgue"
+            loading="eager"
+          />
+          <div class="hero-badge">
+            <span class="hero-badge-num">100%</span>
+            <span class="hero-badge-txt">Artesanal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GLASS BANNER ===== -->
+<div class="glass-divider reveal">
+  <div class="container">
+    <div class="glass-banner">
+      <div class="glass-banner-text">
+        <h3>🔥 COMBO DA SEMANA COM 20% OFF!</h3>
+        <p>Hambúrguer artesanal + batata especial + bebida. Promoção válida de seg. a sex.</p>
+      </div>
+      <a href="https://wa.me/5500000000000" class="btn btn-primary" target="_blank">Aproveitar Agora</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre">
+  <div class="sobre-bg-line"></div>
+  <div class="container">
+    <div class="sobre-inner">
+      <div class="sobre-visual reveal-left">
+        <div class="sobre-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=700&h=900&fit=crop&q=85"
+            alt="Cozinha artesanal Beads Burgue"
+            style="width:100%;height:100%;object-fit:cover;"
+            loading="lazy"
+          />
+        </div>
+        <div class="sobre-float-card">
+          <p>"Cada hambúrguer é feito com amor, dedicação e os melhores ingredientes."</p>
+          <span>— Fundador, Beads Burgue</span>
+        </div>
+      </div>
+
+      <div class="sobre-content reveal-right">
+        <span class="section-tag">Nossa História</span>
+        <h2 class="section-title">Nascemos da <span>paixão</span> pelo sabor</h2>
+        <p class="sobre-text">
+          A Beads Burgue nasceu da paixão por criar hambúrgueres únicos, com ingredientes frescos selecionados diariamente. Desde o início, nossa missão foi simples: oferecer uma experiência gastronômica diferenciada, onde cada detalhe importa.
+        </p>
+        <p class="sobre-text" style="margin-top:-8px;">
+          Utilizamos carne moída artesanalmente, pães produzidos localmente e molhos desenvolvidos exclusivamente para os nossos sabores únicos. Aqui, a qualidade não é opcional — é nossa assinatura.
+        </p>
+
+        <div class="valores-grid">
+          <div class="valor-card">
+            <span class="valor-icon">🎯</span>
+            <h4>Missão</h4>
+            <p>Proporcionar experiências gastronômicas inesquecíveis com qualidade e sabor premium.</p>
+          </div>
+          <div class="valor-card">
+            <span class="valor-icon">🌟</span>
+            <h4>Visão</h4>
+            <p>Ser a hamburgueria artesanal de referência, reconhecida pela excelência e originalidade.</p>
+          </div>
+          <div class="valor-card">
+            <span class="valor-icon">💎</span>
+            <h4>Valores</h4>
+            <p>Qualidade, autenticidade, respeito ao cliente e paixão em cada detalhe.</p>
+          </div>
+          <div class="valor-card">
+            <span class="valor-icon">🌿</span>
+            <h4>Ingredientes</h4>
+            <p>Frescos, selecionados e de fornecedores locais confiáveis todos os dias.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARDÁPIO ===== -->
+<section id="cardapio">
+  <div class="container">
+    <div class="cardapio-header reveal">
+      <span class="section-tag">Cardápio</span>
+      <h2 class="section-title">Nossas <span>Especialidades</span></h2>
+      <p class="section-sub">Sabores únicos, criados com ingredientes selecionados e muito amor artesanal.</p>
+    </div>
+
+    <div class="category-tabs reveal">
+      <button class="cat-btn active" data-cat="all">Todos</button>
+      <button class="cat-btn" data-cat="burgers">Hambúrgueres</button>
+      <button class="cat-btn" data-cat="combos">Combos</button>
+      <button class="cat-btn" data-cat="batatas">Batatas</button>
+      <button class="cat-btn" data-cat="molhos">Molhos</button>
+      <button class="cat-btn" data-cat="bebidas">Bebidas</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- HAMBÚRGUERES -->
+      <div class="menu-card reveal" data-cat="burgers">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=375&fit=crop&q=80" alt="Beads Classic" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+          <span class="menu-badge">Popular</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Beads Classic</h3>
+          <p class="menu-card-desc">Blend artesanal 180g, queijo cheddar, alface americana, tomate, cebola caramelizada e molho especial da casa no pão brioche.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 29,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal" data-cat="burgers">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500&h=375&fit=crop&q=80" alt="The Smokehouse" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+          <span class="menu-badge" style="background:#7c3aed;">Premium</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">The Smokehouse</h3>
+          <p class="menu-card-desc">Blend defumado 200g, bacon crocante, queijo gouda, cebola crispy, alface americana e molho barbecue artesanal.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 36,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal" data-cat="burgers">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500&h=375&fit=crop&q=80" alt="Spicy Diablo" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+          <span class="menu-badge" style="background:#dc2626;">Picante</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Spicy Diablo</h3>
+          <p class="menu-card-desc">Blend 180g, jalapeño fresco, queijo pepper jack, pimenta dedo-de-moça, cebola roxa e molho sriracha da casa.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 33,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal" data-cat="burgers">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&h=375&fit=crop&q=80" alt="Triple Cheese" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Triple Cheese</h3>
+          <p class="menu-card-desc">Blend duplo 280g com três tipos de queijo: cheddar, brie e gouda, acompanhado de molho de trufas negras.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 42,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMBOS -->
+      <div class="menu-card reveal" data-cat="combos">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=500&h=375&fit=crop&q=80" alt="Combo Beads" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+          <span class="menu-badge">Mais Pedido</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Combo Beads</h3>
+          <p class="menu-card-desc">Beads Classic + Batata Especial média + Refrigerante 350ml. Ideal para uma refeição completa.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 44,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal" data-cat="combos">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=500&h=375&fit=crop&q=80" alt="Combo Família" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Combo Família</h3>
+          <p class="menu-card-desc">2 Hambúrgueres à escolha + Batata Especial grande + 2 Refrigerantes 350ml. Pra toda a família!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 89,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BATATAS -->
+      <div class="menu-card reveal" data-cat="batatas">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&h=375&fit=crop&q=80" alt="Batata Rústica" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+          <span class="menu-badge" style="background:#d97706;">Especial</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Batata Rústica</h3>
+          <p class="menu-card-desc">Batata palito rústica frita na hora, temperada com ervas finas, alho e azeite. Servida com cheddar cremoso.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 18,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal" data-cat="batatas">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500&h=375&fit=crop&q=80" alt="Batata Carregada" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Batata Carregada</h3>
+          <p class="menu-card-desc">Batata frita coberta com cheddar, bacon em cubos, sour cream, cebolinha e pimenta calabresa.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 24,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOLHOS -->
+      <div class="menu-card reveal" data-cat="molhos">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500&h=375&fit=crop&q=80" alt="Molho da Casa" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Molho da Casa</h3>
+          <p class="menu-card-desc">Receita exclusiva com maionese artesanal, mostarda dijon, páprica defumada e ervas frescas. O segredo do sabor!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 6,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div class="menu-card reveal" data-cat="bebidas">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&h=375&fit=crop&q=80" alt="Milkshake Artesanal" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy" class="menu-img" />
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Milkshake Artesanal</h3>
+          <p class="menu-card-desc">Sorvete artesanal batido na hora, sabores: chocolate belga, baunilha, morango ou ovomaltine. 450ml.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price"><span>R$</span> 19,90</span>
+            <a href="https://wa.me/5500000000000" class="btn btn-primary" style="padding:9px 18px;font-size:.8rem;">Pedir Agora</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section id="galeria">
+  <div class="container">
+    <div class="galeria-header reveal">
+      <span class="section-tag">Galeria</span>
+      <h2 class="section-title">Feito com <span>amor</span> & arte</h2>
+    </div>
+    <div class="galeria-grid reveal">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=800&fit=crop&q=85" alt="Hambúrguer artesanal" style="width:100%;height:100%;object-fit:cover;transition:transform .6s ease;" loading="lazy" class="gal-img" />
+        <div class="gal-overlay">
+          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500&h=500&fit=crop&q=80" alt="Hambúrguer smoke" style="width:100%;height:100%;object-fit:cover;transition:transform .6s ease;" loading="lazy" class="gal-img" />
+        <div class="gal-overlay">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&h=500&fit=crop&q=80" alt="Batata especial" style="width:100%;height:100%;object-fit:cover;transition:transform .6s ease;" loading="lazy" class="gal-img" />
+        <div class="gal-overlay">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&h=500&fit=crop&q=80" alt="Milkshake" style="width:100%;height:100%;object-fit:cover;transition:transform .6s ease;" loading="lazy" class="gal-img" />
+        <div class="gal-overlay">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&h=500&fit=crop&q=80" alt="Cheeseburger" style="width:100%;height:100%;object-fit:cover;transition:transform .6s ease;" loading="lazy" class="gal-img" />
+        <div class="gal-overlay">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="dep-header reveal">
+      <span class="section-tag">Depoimentos</span>
+      <h2 class="section-title">O que nossos <span>clientes</span> dizem</h2>
+    </div>
+    <div class="dep-grid">
+
+      <div class="dep-card reveal">
+        <div class="dep-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="dep-text">"Melhor hambúrguer artesanal que já comi! O Beads Classic simplesmente explode de sabor. A carne é perfeita e o molho da casa é incrível. Voltarei com certeza!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar">M</div>
+          <div>
+            <p class="dep-name">Marcos Oliveira</p>
+            <p class="dep-role">Cliente fiel há 1 ano</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card reveal" style="transition-delay:.1s">
+        <div class="dep-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="dep-text">"A entrega foi super rápida e o hambúrguer chegou quentinho e perfeito. O Spicy Diablo é para os corajosos — e eu amei cada mordida picante! Nota 10!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar" style="background:#7c3aed;">A</div>
+          <div>
+            <p class="dep-name">Ana Carolina Santos</p>
+            <p class="dep-role">Pediu pelo iFood</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card reveal" style="transition-delay:.2s">
+        <div class="dep-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="dep-text">"Fiz o pedido pelo WhatsApp e em 30 minutos estava na minha porta. Triple Cheese com a batata carregada é combinação perfeita. Sou suspeito pra falar — só peço aqui!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar" style="background:#059669;">R</div>
+          <div>
+            <p class="dep-name">Rafael Mendonça</p>
+            <p class="dep-role">Cliente VIP</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="dif-header reveal">
+      <span class="section-tag">Nossos Diferenciais</span>
+      <h2 class="section-title">Por que escolher a <span>Beads</span>?</h2>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card reveal">
+        <div class="dif-icon">🌿</div>
+        <h3>Ingredientes Selecionados</h3>
+        <p>Utilizamos apenas ingredientes frescos, selecionados diariamente dos melhores fornecedores.</p>
+      </div>
+      <div class="dif-card reveal" style="transition-delay:.1s">
+        <div class="dif-icon">🥩</div>
+        <h3>Carne Artesanal</h3>
+        <p>Blend próprio, moído na hora com cortes nobres, garantindo suculência e sabor incomparáveis.</p>
+      </div>
+      <div class="dif-card reveal" style="transition-delay:.2s">
+        <div class="dif-icon">⚡</div>
+        <h3>Entrega Rápida</h3>
+        <p>Delivery ágil para sua casa. Seu pedido chega quente e no tempo prometido, sempre.</p>
+      </div>
+      <div class="dif-card reveal" style="transition-delay:.3s">
+        <div class="dif-icon">💬</div>
+        <h3>Atendimento Premium</h3>
+        <p>Equipe treinada para oferecer a melhor experiência, do pedido até a entrega.</p>
+      </div>
+      <div class="dif-card reveal" style="transition-delay:.4s">
+        <div class="dif-icon">📜</div>
+        <h3>Receitas Exclusivas</h3>
+        <p>Cada hambúrguer é uma criação única, com combinações desenvolvidas exclusivamente por nós.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section id="contato">
+  <div class="container">
+    <div class="contato-inner">
+      <div class="contato-info reveal-left">
+        <span class="section-tag">Contato</span>
+        <h2 class="section-title">Fale com a <span>Beads</span></h2>
+        <p class="section-sub">Estamos aqui para atendê-lo. Entre em contato, faça seu pedido ou nos visite.</p>
+
+        <div style="margin-top:32px;">
+          <div class="contato-item">
+            <div class="contato-ico">📍</div>
+            <div class="contato-item-text">
+              <h4>Endereço</h4>
+              <p>Rua das Hamburguerias, 123 — Centro<br>Sua Cidade, Estado – CEP 00000-000</p>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico">🕐</div>
+            <div class="contato-item-text">
+              <h4>Horário de Funcionamento</h4>
+              <p>Segunda a Sexta: 11h – 23h<br>Sábado e Domingo: 11h – 00h</p>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico">📱</div>
+            <div class="contato-item-text">
+              <h4>WhatsApp / Telefone</h4>
+              <p>(00) 90000-0000</p>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico">📧</div>
+            <div class="contato-item-text">
+              <h4>E-mail</h4>
+              <p>contato@beadsburgue.com.br</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa-wrap">
+          <div class="mapa-placeholder">
+            <span>🗺️</span>
+            <p>Mapa — integre seu Google Maps aqui<br><small style="color:var(--red);">Substitua por iframe do Google Maps</small></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div style="background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-lg);padding:36px;">
+          <h3 class="section-title" style="font-size:1.8rem;margin-bottom:8px;">Envie uma <span>mensagem</span></h3>
+          <p style="color:var(--gray);font-size:.85rem;margin-bottom:28px;">Responderemos em breve. Ou fale diretamente pelo WhatsApp!</p>
+          <div class="contato-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nome</label>
+                <input type="text" class="form-input" placeholder="Seu nome completo" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telefone</label>
+                <input type="tel" class="form-input" placeholder="(00) 00000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-input" placeholder="seu@email.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mensagem</label>
+              <textarea class="form-textarea" placeholder="Olá! Quero saber mais sobre..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="sendForm()" style="width:100%;justify-content:center;padding:14px;">
+              Enviar Mensagem
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <div class="logo-icon">🍔</div>
+          BEADS BURGUE
+        </a>
+        <p>Hamburgeria artesanal premium com ingredientes selecionados, receitas exclusivas e um sabor que você nunca vai esquecer.</p>
+        <div class="social-links">
+          <div class="social-btn" title="Instagram">📷</div>
+          <div class="social-btn" title="Facebook">📘</div>
+          <div class="social-btn" title="WhatsApp">📱</div>
+          <div class="social-btn" title="TikTok">🎵</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <div class="footer-links">
+          <a href="#hero">Início</a>
+          <a href="#sobre">Sobre Nós</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Cardápio</h4>
+        <div class="footer-links">
+          <a href="#cardapio">Hambúrgueres</a>
+          <a href="#cardapio">Combos Especiais</a>
+          <a href="#cardapio">Batatas Especiais</a>
+          <a href="#cardapio">Molhos Exclusivos</a>
+          <a href="#cardapio">Bebidas</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-links">
+          <a href="#">(00) 90000-0000</a>
+          <a href="#">contato@beadsburgue.com.br</a>
+          <a href="#">Seg–Sex: 11h–23h</a>
+          <a href="#">Sáb–Dom: 11h–00h</a>
+          <a href="https://wa.me/5500000000000" target="_blank">Pedir pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>Beads Burgue</span> — Todos os direitos reservados. Feito com ❤️ e muito 🍔</p>
+      <div class="footer-bottom-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<div class="whatsapp-float">
+  <div class="whatsapp-tooltip">💬 Faça seu pedido agora!</div>
+  <a href="https://wa.me/5500000000000" target="_blank" class="whatsapp-btn" title="Pedir pelo WhatsApp">
+    <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">✅ Mensagem enviada! Entraremos em contato em breve.</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ---- Scroll: header effect ---- */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ---- Mobile Nav ---- */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobileNav);
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ---- Scroll Reveal ---- */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // stagger siblings
+        const siblings = e.target.parentElement?.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        let delay = 0;
+        if (siblings) {
+          let idx = 0;
+          siblings.forEach((s, j) => { if (s === e.target) idx = j; });
+          delay = (idx % 4) * 80;
+        }
+        setTimeout(() => e.target.classList.add('visible'), delay);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ---- Category Tabs ---- */
+  const catBtns = document.querySelectorAll('.cat-btn');
+  const menuCards = document.querySelectorAll('.menu-card[data-cat]');
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      menuCards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            card.style.transition = 'opacity .4s ease, transform .4s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 30);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  /* ---- Contact Form ---- */
+  function sendForm() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  /* ---- Smooth anchor scroll with offset ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
